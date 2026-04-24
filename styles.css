@@ -1,0 +1,65 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useReveal } from "@/lib/useReveal";
+
+export const Route = createFileRoute("/approach")({
+  head: () => ({
+    meta: [
+      { title: "Approach — Zentix" },
+      { name: "description", content: "How we work: Discovery, Architecture, Craft, Evolution. A proven process, infinitely adaptable." },
+      { property: "og:title", content: "Approach — Zentix" },
+      { property: "og:description", content: "A proven process. Infinitely adaptable." },
+    ],
+  }),
+  component: ApproachPage,
+});
+
+const steps = [
+  ["01", "Discovery",    "We listen before we build. Stakeholder interviews, competitive audits, user research, and technical feasibility studies form the foundation of every engagement."],
+  ["02", "Architecture", "Information hierarchy, content modeling, wireframing, and interaction design. The blueprint phase where structure and narrative converge."],
+  ["03", "Craft",        "Visual design, motion studies, frontend engineering, CMS integration, and performance optimization. The work of making ideas tangible."],
+  ["04", "Evolution",    "Launch is day one. Analytics, A/B testing, iterative refinement, and ongoing partnership ensure continuous improvement."],
+];
+
+const principles = [
+  ["Subtraction over addition.", "Every element must justify its existence. If it does not serve clarity, atmosphere, or trust, it is removed."],
+  ["Performance is a feature.",  "Speed is not an engineering afterthought. It is a design material as important as typography or color."],
+  ["Accessibility is non-negotiable.", "Beautiful experiences are worthless if they exclude. We design for the full spectrum of human ability."],
+];
+
+function ApproachPage() {
+  useReveal();
+  return (
+    <>
+      <header className="zx-container" style={{ padding: "160px 0 var(--space-8)" }}>
+        <span className="text-mono text-secondary block mb-2">Process</span>
+        <h1 className="text-h1">How We Work</h1>
+        <p className="text-body-lg text-secondary mt-4" style={{ maxWidth: 560 }}>A proven process. Infinitely adaptable.</p>
+      </header>
+
+      <section className="zx-container" style={{ paddingBottom: "var(--space-24)" }}>
+        <div className="timeline">
+          {steps.map(([n, title, body]) => (
+            <div key={n} className="timeline-item reveal">
+              <div className="timeline-visual">
+                <div className="timeline-number">{n}</div>
+              </div>
+              <div className="timeline-content">
+                <h3 className="text-h3">{title}</h3>
+                <p>{body}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="principles">
+          {principles.map(([title, body]) => (
+            <div key={title} className="principle reveal">
+              <h3 className="text-h3">{title}</h3>
+              <p className="text-body">{body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    </>
+  );
+}

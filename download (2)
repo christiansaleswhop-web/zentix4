@@ -1,0 +1,59 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useReveal } from "@/lib/useReveal";
+
+export const Route = createFileRoute("/studio")({
+  head: () => ({
+    meta: [
+      { title: "Studio — Zentix" },
+      { name: "description", content: "A small team with outsized craft. Designers, engineers and strategists based in Copenhagen, working globally." },
+      { property: "og:title", content: "Studio — Zentix" },
+      { property: "og:description", content: "A small team with outsized craft." },
+    ],
+  }),
+  component: StudioPage,
+});
+
+const recognition = [
+  ["2024", "Awwwards Site of the Year — Aurora Fashion House", "Awwwards"],
+  ["2024", "FWA of the Month — Nordic Museum", "FWA"],
+  ["2023", "CSS Design Awards — Best UI/UX", "CSSDA"],
+  ["2023", "Webby Awards Honoree — Visual Design", "Webby"],
+  ["2022", "Red Dot Design Award — Brand & Communication", "Red Dot"],
+];
+
+function StudioPage() {
+  useReveal();
+  return (
+    <>
+      <header className="zx-container" style={{ padding: "160px 0 var(--space-8)" }}>
+        <span className="text-mono text-secondary block mb-2">About</span>
+        <h1 className="text-h1">A small team with<br />outsized craft.</h1>
+        <p className="text-body-lg text-secondary mt-4" style={{ maxWidth: 600 }}>
+          We are designers who code and engineers who care about typography. Based in Copenhagen, working globally.
+        </p>
+      </header>
+
+      <section className="zx-container" style={{ paddingBottom: "var(--space-24)" }}>
+        <div className="reveal" style={{ maxWidth: 720, padding: "var(--space-12) 0 var(--space-8)", borderTop: "1px solid var(--border)", marginBottom: "var(--space-12)" }}>
+          <p className="text-body-lg">We are a collective of designers, engineers, and strategists who believe that digital craft is its own art form. Every project we take on is an opportunity to set a new standard.</p>
+          <p className="text-body text-secondary mt-4">Founded on the principle that fewer, better projects yield more meaningful outcomes, we limit our engagements to ensure every client receives our complete focus and care.</p>
+        </div>
+
+        <div className="reveal" style={{ marginTop: "var(--space-12)", paddingTop: "var(--space-8)", borderTop: "1px solid var(--border)" }}>
+          <h3 className="text-h3 mb-8">Recognition</h3>
+          <table className="recognition-table">
+            <tbody>
+              {recognition.map(([year, title, source]) => (
+                <tr key={title}>
+                  <td>{year}</td>
+                  <td>{title}</td>
+                  <td>{source}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </>
+  );
+}

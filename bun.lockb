@@ -1,0 +1,83 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useReveal } from "@/lib/useReveal";
+
+export const Route = createFileRoute("/work/aurora")({
+  head: () => ({
+    meta: [
+      { title: "Aurora Fashion House — Case Study | Zentix" },
+      { name: "description", content: "Reimagining luxury retail for a digital-native audience: +340% conversion, 1.2s load, 12 markets." },
+      { property: "og:title", content: "Aurora Fashion House — Case Study" },
+      { property: "og:description", content: "Reimagining luxury retail for a digital-native audience." },
+      { property: "og:image", content: "https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=1600&q=80" },
+      { name: "twitter:image", content: "https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=1600&q=80" },
+    ],
+  }),
+  component: CaseStudy,
+});
+
+function CaseStudy() {
+  useReveal();
+  return (
+    <>
+      <section className="case-hero">
+        <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=2000&q=80" alt="Aurora Fashion House" />
+        <div className="case-hero-overlay">
+          <h1 className="text-h1">Aurora Fashion House</h1>
+          <div className="case-meta-row">
+            <span>Client: Aurora Fashion House</span>
+            <span>Year: 2024</span>
+            <span>Services: E-Commerce, Brand Identity, WebGL</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="zx-container" style={{ padding: "var(--space-24) 0" }}>
+        <div className="case-challenge">
+          <div className="case-challenge-left">
+            <span className="text-mono text-secondary block mb-2">The Challenge</span>
+            <h2 className="text-h2">Reimagining luxury retail for a digital-native audience.</h2>
+            <div className="metrics-box">
+              <div>
+                <div className="metric-number">+340%</div>
+                <div className="metric-label">Conversion Increase</div>
+              </div>
+              <div>
+                <div className="metric-number">1.2s</div>
+                <div className="metric-label">Load Time</div>
+              </div>
+              <div>
+                <div className="metric-number">12</div>
+                <div className="metric-label">Languages</div>
+              </div>
+            </div>
+          </div>
+          <div className="case-challenge-right">
+            <p className="text-body-lg">Aurora Fashion House approached Zentix with a clear mandate: their existing digital presence felt indistinguishable from fast-fashion competitors, despite their heritage craftsmanship and premium positioning.</p>
+            <p className="text-body text-secondary">The challenge was not simply to redesign a store, but to translate the tactile intimacy of an Aurora boutique—the weight of the fabrics, the quality of light, the unhurried pace of discovery—into a digital environment.</p>
+            <p className="text-body text-secondary">We needed to build a platform that could serve twelve international markets with localized content, currencies, and logistics, while maintaining a singular, unmistakable brand voice.</p>
+          </div>
+        </div>
+
+        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=2000&q=80" alt="Boutique interior" className="case-image-full reveal" loading="lazy" decoding="async" />
+
+        <p className="pull-quote reveal">"The new site doesn't just sell clothes. It sells the feeling of entering an Aurora room."</p>
+
+        <div className="case-image-split reveal">
+          <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1000&q=80" alt="Collection detail" loading="lazy" decoding="async" />
+          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=80" alt="Lookbook" loading="lazy" decoding="async" />
+        </div>
+
+        <div style={{ maxWidth: 720, margin: "var(--space-16) auto" }} className="reveal">
+          <span className="text-mono text-secondary block mb-4">The Solution</span>
+          <p className="text-body-lg mb-6">We designed a monolithic yet fluid e-commerce experience where editorial content and commerce coexist without friction. The homepage functions as a digital magazine; the product pages as intimate showroom encounters.</p>
+          <p className="text-body text-secondary mb-6">A custom WebGL fabric simulator allows users to inspect textile qualities in real-time—zooming into weave patterns, observing light refraction on silk, and understanding drape through physics-based animation.</p>
+          <p className="text-body text-secondary">The checkout flow was reduced from seven steps to three, with intelligent defaults and transparent international shipping logic. Every interaction was measured against a single criterion: does this feel like Aurora?</p>
+        </div>
+
+        <div style={{ textAlign: "center", marginTop: "var(--space-12)" }}>
+          <Link to="/work" className="btn-secondary">All projects</Link>
+        </div>
+      </section>
+    </>
+  );
+}

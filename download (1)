@@ -1,0 +1,148 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect } from "react";
+import { useReveal } from "@/lib/useReveal";
+
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Zentix — Digital Spaces for Discerning Brands" },
+      { name: "description", content: "Premium web experiences, e-commerce platforms, and immersive brand environments." },
+      { property: "og:title", content: "Zentix — Digital Spaces for Discerning Brands" },
+      { property: "og:description", content: "Premium web experiences, e-commerce platforms, and immersive brand environments." },
+    ],
+  }),
+  component: HomePage,
+});
+
+const works = [
+  { title: "Aurora Fashion House", meta: "E-Commerce / 2024", img: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1600&q=80" },
+  { title: "Nordic Museum",        meta: "Cultural / 2024",   img: "https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=1600&q=80" },
+  { title: "Forma Audio",          meta: "Product / 2023",    img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1600&q=80" },
+  { title: "Maison Gallery",       meta: "Editorial / 2023",  img: "https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=1600&q=80" },
+  { title: "Vertex Labs",          meta: "Technology / 2023", img: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1600&q=80" },
+  { title: "Atelier Journal",      meta: "Editorial / 2022",  img: "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=1600&q=80" },
+];
+
+const capabilities = [
+  ["01", "Strategy",    "Brand positioning, digital audits, user research, content architecture, and competitive analysis."],
+  ["02", "Design",      "Visual identity systems, UI/UX, art direction, motion design, and design systems."],
+  ["03", "Engineering", "Frontend architecture, WebGL experiences, performance optimization, and CMS integration."],
+  ["04", "Content",     "Copywriting, photography direction, video production, and editorial design."],
+  ["05", "E-Commerce",  "Shopify Plus, custom checkout flows, subscription logic, and internationalization."],
+  ["06", "Evolution",   "Ongoing partnerships, iterative refinement, analytics, and growth strategy."],
+];
+
+function HomePage() {
+  useReveal();
+
+  // Subtle hero parallax via CSS variable, throttled with rAF.
+  useEffect(() => {
+    let raf = 0;
+    const onMove = (e: MouseEvent) => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const x = (e.clientX / window.innerWidth - 0.5) * 2;
+        const y = (e.clientY / window.innerHeight - 0.5) * 2;
+        document.documentElement.style.setProperty("--mx", x.toFixed(3));
+        document.documentElement.style.setProperty("--my", y.toFixed(3));
+      });
+    };
+    window.addEventListener("mousemove", onMove, { passive: true });
+    return () => { window.removeEventListener("mousemove", onMove); cancelAnimationFrame(raf); };
+  }, []);
+
+  return (
+    <>
+      {/* HERO */}
+      <section className="zx-hero">
+        <div className="zx-hero-content">
+          <h1 className="text-hero">
+            We build<br />
+            <span className="accent-line">digital spaces</span><br />
+            for discerning brands.
+          </h1>
+          <p className="text-body-lg text-secondary mt-6" style={{ maxWidth: 520, margin: "24px auto 0" }}>
+            Zentix is a creative agency specializing in premium web experiences, e-commerce platforms, and immersive brand environments.
+          </p>
+          <div className="mt-8" style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}>
+            <Link to="/work" className="btn-primary">View our work</Link>
+            <Link to="/contact" className="btn-secondary">Start a project</Link>
+          </div>
+        </div>
+        <div className="scroll-indicator">
+          <div className="scroll-line" />
+          <span className="text-mono text-secondary">Scroll</span>
+        </div>
+      </section>
+
+      {/* MANIFESTO */}
+      <section className="zx-section zx-container">
+        <span className="text-mono text-secondary block mb-6">Est. 2024</span>
+        <div className="manifesto-grid">
+          <div>
+            <h2 className="text-h2 reveal">Clarity is not the absence of noise. It is the presence of purpose.</h2>
+          </div>
+          <div className="manifesto-body">
+            <p className="text-body-lg reveal">We do not decorate. We architect. Every pixel is load-bearing. Every animation serves narrative. Every interaction is an invitation to trust.</p>
+            <p className="text-body reveal text-secondary">Zentix partners with brands that believe their digital presence should be as considered as their physical one. We design systems, not pages. We build environments, not websites.</p>
+            <p className="text-body reveal text-secondary">Our process merges editorial design thinking with engineering discipline. The result is a digital space that feels inevitable—like it could not have been designed any other way.</p>
+          </div>
+        </div>
+        <img
+          src="https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&w=2000&q=80"
+          alt="Abstract architectural light"
+          className="manifesto-image reveal"
+          loading="lazy"
+          decoding="async"
+        />
+      </section>
+
+      {/* SELECTED WORK — horizontal scroll-snap */}
+      <section className="zx-work">
+        <div className="zx-work-header">
+          <span className="text-mono text-secondary block mb-2">Selected Work</span>
+          <h2 className="text-h2">Projects that<br />define categories.</h2>
+        </div>
+        <div className="work-scroller" aria-label="Selected work, horizontal scroll">
+          {works.map((w) => (
+            <article key={w.title} className="work-card">
+              <img src={w.img} alt={w.title} loading="lazy" decoding="async" />
+              <div className="work-card-overlay">
+                <h3 className="work-card-title">{w.title}</h3>
+                <span className="work-card-meta">{w.meta}</span>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* CAPABILITIES */}
+      <section className="zx-section zx-container">
+        <div className="reveal mb-8">
+          <span className="text-mono text-secondary block mb-2">Capabilities</span>
+          <h2 className="text-h2">A full spectrum<br />of craft.</h2>
+        </div>
+        <div className="cap-grid">
+          {capabilities.map(([n, title, desc]) => (
+            <div key={n} className="cap-cell reveal">
+              <span className="cap-number">{n}</span>
+              <h3 className="text-h3">{title}</h3>
+              <p className="cap-desc text-body">{desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="zx-section zx-container" style={{ textAlign: "center" }}>
+        <h2 className="text-h2 reveal" style={{ maxWidth: 800, margin: "0 auto 24px" }}>
+          Have a project that demands more than a template?
+        </h2>
+        <p className="text-body-lg reveal text-secondary" style={{ maxWidth: 560, margin: "0 auto 40px" }}>
+          We accept a limited number of engagements each quarter. If you believe in craft, we'd like to hear from you.
+        </p>
+        <Link to="/contact" className="btn-primary reveal">Start a Conversation</Link>
+      </section>
+    </>
+  );
+}

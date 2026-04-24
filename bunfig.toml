@@ -1,0 +1,77 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
+import { useReveal } from "@/lib/useReveal";
+
+export const Route = createFileRoute("/work")({
+  head: () => ({
+    meta: [
+      { title: "Work — Zentix" },
+      { name: "description", content: "Selected work from Zentix: e-commerce, cultural, technology and editorial digital experiences." },
+      { property: "og:title", content: "Work — Zentix" },
+      { property: "og:description", content: "Selected work from Zentix." },
+    ],
+  }),
+  component: WorkPage,
+});
+
+const items = [
+  { title: "Aurora Fashion House", meta: "E-Commerce / 2024", category: "E-Commerce", img: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1400&q=80", to: "/work/aurora" as const },
+  { title: "Nordic Museum",        meta: "Cultural / 2024",   category: "Cultural",   img: "https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=1400&q=80" },
+  { title: "Forma Audio",          meta: "Product / 2023",    category: "Technology", img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1400&q=80" },
+  { title: "Maison Gallery",       meta: "Editorial / 2023",  category: "Editorial",  img: "https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=1400&q=80" },
+  { title: "Vertex Labs",          meta: "Technology / 2023", category: "Technology", img: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1400&q=80" },
+  { title: "Atelier Journal",      meta: "Editorial / 2022",  category: "Editorial",  img: "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=1400&q=80" },
+];
+
+const filters = ["All", "E-Commerce", "Cultural", "Technology", "Editorial"] as const;
+
+function WorkPage() {
+  const [filter, setFilter] = useState<(typeof filters)[number]>("All");
+  useReveal([filter]);
+
+  const visible = filter === "All" ? items : items.filter((i) => i.category === filter);
+
+  return (
+    <>
+      <header className="zx-container" style={{ padding: "160px 0 var(--space-8)" }}>
+        <span className="text-mono text-secondary block mb-2">Archive</span>
+        <h1 className="text-h1">Selected Work</h1>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginTop: 32, flexWrap: "wrap", gap: 16 }}>
+          <div className="filters">
+            {filters.map((f) => (
+              <button
+                key={f}
+                className={`filter-btn ${filter === f ? "active" : ""}`}
+                onClick={() => setFilter(f)}
+              >
+                {f}
+              </button>
+            ))}
+          </div>
+          <span className="text-mono text-secondary">{visible.length} {visible.length === 1 ? "Project" : "Projects"}</span>
+        </div>
+      </header>
+
+      <section className="zx-container" style={{ paddingBottom: "var(--space-24)" }}>
+        <div className="archive-grid">
+          {visible.map((it) => {
+            const Card = (
+              <>
+                <img src={it.img} alt={it.title} loading="lazy" decoding="async" />
+                <div className="archive-info">
+                  <h3>{it.title}</h3>
+                  <span>{it.meta}</span>
+                </div>
+              </>
+            );
+            return it.to ? (
+              <Link key={it.title} to={it.to} className="archive-item reveal">{Card}</Link>
+            ) : (
+              <div key={it.title} className="archive-item reveal">{Card}</div>
+            );
+          })}
+        </div>
+      </section>
+    </>
+  );
+}

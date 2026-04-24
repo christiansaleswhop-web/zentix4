@@ -1,0 +1,116 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useState, type FormEvent } from "react";
+import { useReveal } from "@/lib/useReveal";
+
+export const Route = createFileRoute("/contact")({
+  head: () => ({
+    meta: [
+      { title: "Contact — Zentix" },
+      { name: "description", content: "Start a conversation with Zentix. We accept a limited number of engagements each quarter." },
+      { property: "og:title", content: "Contact — Zentix" },
+      { property: "og:description", content: "Start a conversation." },
+    ],
+  }),
+  component: ContactPage,
+});
+
+function ContactPage() {
+  useReveal();
+  const [sent, setSent] = useState(false);
+
+  function onSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    const name = String(data.get("name") || "");
+    const email = String(data.get("email") || "");
+    const company = String(data.get("company") || "");
+    const budget = String(data.get("budget") || "");
+    const message = String(data.get("message") || "");
+
+    const subject = encodeURIComponent(`Project Inquiry from ${name}${company ? " — " + company : ""}`);
+    const body = encodeURIComponent(
+      `Name: ${name}\nEmail: ${email}\nCompany: ${company || "N/A"}\nBudget: ${budget}\n\nProject Details:\n${message}`
+    );
+    window.open(`mailto:hello@zentix.studio?subject=${subject}&body=${body}`, "_blank");
+    setSent(true);
+  }
+
+  return (
+    <>
+      <header className="zx-container" style={{ padding: "160px 0 var(--space-8)" }}>
+        <span className="text-mono text-secondary block mb-2">Contact</span>
+        <h1 className="text-h1">Start a<br />conversation.</h1>
+      </header>
+
+      <section className="zx-container" style={{ paddingBottom: "var(--space-24)" }}>
+        <div className="contact-grid">
+          <div>
+            <h2 className="text-h2">Have a project that demands more than a template?</h2>
+            <p className="text-body text-secondary mt-4">We accept a limited number of engagements each quarter. If you believe in craft, we'd like to hear from you.</p>
+
+            <div style={{ marginTop: "var(--space-8)", display: "flex", flexDirection: "column", gap: "var(--space-4)" }}>
+              <div className="contact-detail">
+                <strong>Email</strong>
+                <a href="mailto:hello@zentix.studio" style={{ color: "var(--muted-foreground)", textDecoration: "none" }}>hello@zentix.studio</a>
+              </div>
+              <div className="contact-detail">
+                <strong>Location</strong>
+                Copenhagen, Denmark
+              </div>
+              <div className="contact-detail">
+                <strong>Social</strong>
+                Instagram · LinkedIn · Are.na
+              </div>
+            </div>
+          </div>
+
+          <div>
+            {!sent ? (
+              <form onSubmit={onSubmit} noValidate>
+                <div className="form-group">
+                  <input type="text" id="name" name="name" placeholder=" " required />
+                  <label htmlFor="name">Name</label>
+                </div>
+                <div className="form-group">
+                  <input type="email" id="email" name="email" placeholder=" " required />
+                  <label htmlFor="email">Email</label>
+                </div>
+                <div className="form-group">
+                  <input type="text" id="company" name="company" placeholder=" " />
+                  <label htmlFor="company">Company</label>
+                </div>
+                <div className="form-group">
+                  <select
+                    id="budget"
+                    name="budget"
+                    required
+                    defaultValue=""
+                    onChange={(e) => e.currentTarget.setAttribute("data-filled", e.currentTarget.value ? "true" : "false")}
+                  >
+                    <option value="" disabled></option>
+                    <option value="25-50">$25k – $50k</option>
+                    <option value="50-100">$50k – $100k</option>
+                    <option value="100-250">$100k – $250k</option>
+                    <option value="250+">$250k+</option>
+                  </select>
+                  <label htmlFor="budget">Budget Range</label>
+                </div>
+                <div className="form-group">
+                  <textarea id="message" name="message" placeholder=" " required />
+                  <label htmlFor="message">Project Details</label>
+                </div>
+                <button type="submit" className="btn-primary" style={{ width: "100%", justifyContent: "center" }}>Send Inquiry</button>
+              </form>
+            ) : (
+              <div className="form-success">
+                <div className="checkmark" />
+                <h3 className="text-h3 mb-2">Thank you.</h3>
+                <p className="text-body text-secondary">We review every inquiry personally and respond within 48 hours.</p>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
